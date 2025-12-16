@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lala Flowers - Toko Bunga Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Decorative Flowers */
+        .flower-decoration {
+            position: fixed;
+            font-size: 3rem;
+            opacity: 0.15;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .flower-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .flower-2 { top: 20%; right: 8%; animation-delay: 1s; }
+        .flower-3 { top: 50%; left: 3%; animation-delay: 2s; }
+        .flower-4 { top: 70%; right: 5%; animation-delay: 1.5s; }
+        .flower-5 { top: 85%; left: 10%; animation-delay: 0.5s; }
+        .flower-6 { top: 40%; right: 3%; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Ribbon Decoration */
+        .ribbon {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            opacity: 0.1;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .ribbon-1 {
+            top: 15%;
+            right: 15%;
+            transform: rotate(45deg);
+        }
+
+        .ribbon-2 {
+            bottom: 20%;
+            left: 10%;
+            transform: rotate(-30deg);
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #FFB6D9 0%, #FFC9E3 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(255, 182, 217, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-shadow: 1px 1px 2px rgba(255, 105, 180, 0.2);
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-2px);
+            color: #FF69B4;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://i.pinimg.com/1200x/b1/fa/bc/b1fabcc10ffbf0cf8f452b77582cc53e.jpg') no-repeat center center;
+            background-size: cover;
+            padding: 180px 2rem 120px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🎀';
+            position: absolute;
+            font-size: 15rem;
+            top: -50px;
+            right: -50px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .hero::after {
+            content: '🎀';
+            position: absolute;
+            font-size: 12rem;
+            bottom: -30px;
+            left: -40px;
+            opacity: 0.1;
+            transform: rotate(25deg);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: white;
+            color: #FFB6D9;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+            background: #FFE5F1;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 2rem;
+            background: linear-gradient(180deg, #FFF5FA 0%, #FFFFFF 100%);
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #FFB6D9;
+            text-shadow: 2px 2px 4px rgba(255, 182, 217, 0.2);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #FF69B4;
+            margin-bottom: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(255, 182, 217, 0.2);
+            transition: all 0.3s;
+            border: 3px solid #FFE5F1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(255, 182, 217, 0.3);
+            border-color: #FFB6D9;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(2px 2px 4px rgba(255, 182, 217, 0.3));
+        }
+
+        .feature-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 1rem;
+            color: #FFB6D9;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 2rem;
+            background: white;
+            position: relative;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 182, 217, 0.2);
+            transition: all 0.3s;
+            border: 3px solid #FFE5F1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 182, 217, 0.3);
+            border-color: #FFB6D9;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #FFB6D9;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .product-info {
+            padding: 2rem;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF5FA 100%);
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: #FFB6D9;
+            font-weight: bold;
+            margin-bottom: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(255, 182, 217, 0.2);
+        }
+
+        .product-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #FFB6D9 0%, #FFC9E3 100%);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 182, 217, 0.3);
+        }
+
+        .product-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 182, 217, 0.4);
+            background: linear-gradient(135deg, #FFC9E3 0%, #FFB6D9 100%);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 2rem;
+            background: linear-gradient(135deg, #FFB6D9 0%, #FFC9E3 50%, #FFE5F1 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '🌸';
+            position: absolute;
+            font-size: 20rem;
+            top: -80px;
+            left: -80px;
+            opacity: 0.08;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2.5rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-10px);
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 100px 2rem;
+            background: linear-gradient(180deg, #FFF5FA 0%, #FFFFFF 100%);
+            text-align: center;
+            position: relative;
+        }
+
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #FFB6D9;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #FFB6D9 0%, #FFC9E3 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .flower-decoration {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative Flowers -->
+    <div class="flower-decoration flower-1">🌸</div>
+    <div class="flower-decoration flower-2">🌺</div>
+    <div class="flower-decoration flower-3">🌷</div>
+    <div class="flower-decoration flower-4">🌹</div>
+    <div class="flower-decoration flower-5">💐</div>
+    <div class="flower-decoration flower-6">🌻</div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo"><img src="https://i.pinimg.com/1200x/a0/ee/82/a0ee82258e6101f09177fd868358b997.jpg" alt="Profile"> Lala Flowers</a>
+            <ul class="nav-links">
+                <li><a href="#home">🏠 Beranda</a></li>
+                <li><a href="#products">💐 Produk</a></li>
+                <li><a href="#testimonials">⭐ Testimoni</a></li>
+                <li><a href="#contact">📞 Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>🌸 Hadirkan Keindahan dengan Bunga Segar 🌸</h1>
+            <p>Koleksi bunga premium untuk setiap momen spesial Anda ✨</p>
+            <a href="#products" class="btn">🌹 Lihat Koleksi Cantik Kami</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">✨ Mengapa Memilih Lala Flowers? ✨</h2>
+            <p class="section-subtitle">Karena setiap bunga dipilih dengan cinta 💕</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌹</div>
+                    <h3>Bunga Segar & Fresh</h3>
+                    <p>Semua bunga dipilih langsung dari petani terbaik dan dijamin kesegaran hingga 7 hari! 🌺</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Pengiriman Super Cepat</h3>
+                    <p>Layanan pengiriman same-day untuk wilayah Jakarta dan sekitarnya 💨</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💝</div>
+                    <h3>Custom Design Lucu</h3>
+                    <p>Buat rangkaian bunga sesuai keinginan Anda dengan konsultasi gratis! 🎀</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">💐 Koleksi Bunga Cantik Kami 💐</h2>
+            <p class="section-subtitle">Pilih favorit kamu! 🌸</p>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://i.pinimg.com/736x/d8/fc/92/d8fc92cce65ea2c5fd6b5073ccdd27d4.jpg');">
+                      <div class="product-badge">🌹 Best Seller</div>  
+                    </div>
+                    <div class="product-info">
+                        <h3>Bouquet Mawar Merah</h3>
+                        <div class="product-price">Rp 250.000</div>
+                        <a href="#" class="product-btn">🛒 Pesan Sekarang</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://i.pinimg.com/1200x/1a/3a/69/1a3a6912c8948cec3f380a19e245314e.jpg');">
+                        <div class="product-badge">🌻 Popular</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Rangkaian Bunga Matahari</h3>
+                        <div class="product-price">Rp 300.000</div>
+                        <a href="#" class="product-btn">🛒 Pesan Sekarang</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://i.pinimg.com/736x/26/50/70/2650708295f9ffc442cfa34d8d42fdf8.jpg');">
+                        <div class="product-badge">🌷 Premium</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Tulip Premium Mix</h3>
+                        <div class="product-price">Rp 350.000</div>
+                        <a href="#" class="product-btn">🛒 Pesan Sekarang</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://i.pinimg.com/736x/d0/cb/12/d0cb12b299971317a249f871221ec7f3.jpg');">
+                        <div class="product-badge">💐 Special</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Bucket Bunga Campuran</h3>
+                        <div class="product-price">Rp 400.000</div>
+                        <a href="#" class="product-btn">🛒 Pesan Sekarang</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://i.pinimg.com/1200x/e0/8b/16/e08b16017b4c43ca20c994f5ccde2fe1.jpg');">
+                        <div class="product-badge">🌺 Exotic</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Tropical Flower Box</h3>
+                        <div class="product-price">Rp 450.000</div>
+                        <a href="#" class="product-btn">🛒 Pesan Sekarang</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://i.pinimg.com/1200x/67/06/36/6706368a5ebb29757cb52fd233f5df60.jpg');">
+                        <div class="product-badge">💒 Wedding</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Wedding Bouquet</h3>
+                        <div class="product-price">Rp 500.000</div>
+                        <a href="#" class="product-btn">🛒 Pesan Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">💕 Apa Kata Pelanggan Kami 💕</h2>
+            <p class="section-subtitle">Cerita bahagia dari customer tersayang 🌸</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Bunganya sangat segar dan indah! Pengiriman juga tepat waktu. Highly recommended! 🌹💕"</p>
+                    <p class="testimonial-author">⭐ Sarah Wijaya</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Pelayanan yang ramah dan profesional. Bunga untuk pernikahan saya sempurna! 💒✨"</p>
+                    <p class="testimonial-author">⭐ Budi Santoso</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Custom bouquet nya sesuai ekspektasi. Terima kasih Lala Flowers! 🎀💐"</p>
+                    <p class="testimonial-author">⭐ Diana Putri</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2>🌸 Siap Memesan Bunga Cantik? 🌸</h2>
+            <p>Hubungi kami sekarang untuk konsultasi gratis dan penawaran terbaik! 💕</p>
+            <a href="#" class="btn">💌 Hubungi Kami Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">🎀 Lala Flowers 🎀</h3>
+            <p>&copy; 2024 Lala Flowers. All rights reserved. Made with 💕</p>
+            <p>📧 hello@lalaflowers.com | 📱 +62 812-3456-7890</p>
+            <p style="margin-top: 1rem;">🌸 Bringing happiness through beautiful flowers 🌸</p>
+        </div>
+    </footer>
+</body>
+</html>
